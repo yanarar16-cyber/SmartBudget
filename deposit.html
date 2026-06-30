@@ -1,89 +1,141 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Depositar</title>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Alke Wallet</title>
+    <title>SmartBudget - Registrar ingreso</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 
-    <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 <body>
 
 <div class="container mt-5">
 
-    <h1>Depósito</h1>
+    <div class="row justify-content-center">
 
-    <p>
-    Saldo actual:
-    $<span id="saldo">500000</span></p>
+        <div class="col-lg-6">
 
-    <div class="mb-3">
-        <label>Monto a depositar</label>
-        <input type="number" class="form-control" id="monto">
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-4">
+                    💵 Registrar ingreso
+                </h2>
+
+                <p class="text-center">
+
+                    Saldo actual
+
+                </p>
+
+                <h3 class="text-center text-primary mb-4">
+
+                    $<span id="saldo">500000</span>
+
+                </h3>
+
+                <div class="form-group">
+
+                    <label>Monto del ingreso</label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="monto"
+                        placeholder="Ingrese el monto">
+
+                </div>
+
+                <button
+                    id="btnDepositar"
+                    class="btn btn-primary btn-block">
+
+                    Agregar ingreso
+
+                </button>
+
+                <hr>
+
+                <a
+                    href="menu.html"
+                    class="btn btn-outline-secondary btn-block">
+
+                    Volver al menú
+
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <button id="btnDepositar" class="btn btn-primary">
-    Realizar Depósito
-</button>
-
-    <br><br>
-
-    <a href="menu.html" class="btn btn-secondary">
-        Volver al menú
-    </a>
-
 </div>
+
 <script>
 
 let saldo = localStorage.getItem("saldo");
 
-if(saldo === null){
+if (saldo === null) {
+
     saldo = 500000;
-}else{
+
+} else {
+
     saldo = parseInt(saldo);
+
 }
 
 document.getElementById("saldo").textContent = saldo;
 
 document.getElementById("btnDepositar")
-.addEventListener("click", function(){
+.addEventListener("click", function () {
 
-    let monto =
-    parseInt(document.getElementById("monto").value);
+    let monto = parseInt(document.getElementById("monto").value);
 
-    if(isNaN(monto) || monto <= 0){
+    if (isNaN(monto) || monto <= 0) {
+
         alert("Ingrese un monto válido");
+
         return;
+
     }
 
     saldo += monto;
 
     localStorage.setItem("saldo", saldo);
-let movimientos =
-JSON.parse(localStorage.getItem("movimientos")) || [];
 
-movimientos.push("Depósito + $" + monto);
+    let movimientos =
+        JSON.parse(localStorage.getItem("movimientos")) || [];
 
-localStorage.setItem(
-    "movimientos",
-    JSON.stringify(movimientos)
-);
+    movimientos.push("Ingreso + $" + monto);
+
+    localStorage.setItem(
+        "movimientos",
+        JSON.stringify(movimientos)
+    );
+
     document.getElementById("saldo").textContent = saldo;
 
-    alert("Depósito realizado correctamente");
+    alert("Ingreso registrado correctamente");
+
+    document.getElementById("monto").value = "";
 
 });
 
 </script>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
+
 </html>

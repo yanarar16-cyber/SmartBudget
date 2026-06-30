@@ -1,0 +1,43 @@
+.services {
+
+    margin-top: 70px;
+
+    &__grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 25px;
+
+    }
+
+    &__card {
+
+        border: none;
+
+        border-radius: $border-radius;
+
+        padding: 20px;
+
+        transition: .3s;
+
+        text-align: center;
+
+        &:hover {
+
+            transform: translateY(-8px);
+
+        }
+
+    }
+
+    &__title {
+
+        color: $primary-color;
+
+        margin-bottom: 15px;
+
+    }
+
+}

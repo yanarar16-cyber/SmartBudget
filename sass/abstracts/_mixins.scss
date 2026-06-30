@@ -1,0 +1,13 @@
+@mixin boton($color) {
+    background-color: $color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
